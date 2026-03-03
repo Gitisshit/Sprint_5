@@ -1,12 +1,12 @@
 from locators import AuthorisationLocators, PostLocators
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions
-import data
+from data import Data
 
 
 class TestCreatePostUnauthorizedUser:
 
-    def test_create_post_unauthorized_user_popup_registration(self, driver_without_authorization): # Проверка на появление заголовка "Чтобы разместить объявление, авторизуйтесь"
-        driver_without_authorization.find_element(*PostLocators.CREATE_POST_BUTTON).click()
-        WebDriverWait(driver_without_authorization, 3).until(expected_conditions.visibility_of_element_located(AuthorisationLocators.POPUP_REGISTRATION))
-        assert driver_without_authorization.find_element(*AuthorisationLocators.TITLE_REGISTRATION_OFFER).text == data.registration_offer_title
+    def test_create_post_unauthorized_user_popup_registration(self, driver): # Проверка на появление заголовка "Чтобы разместить объявление, авторизуйтесь"
+        driver.find_element(*PostLocators.CREATE_POST_BUTTON).click() # Нажать на кнопку "Разместить объявление"
+        WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located(AuthorisationLocators.POPUP_REGISTRATION)) # Ожидание Popup "Чтобы разместить объявление, авторизуйтесь"
+        assert driver.find_element(*AuthorisationLocators.TITLE_REGISTRATION_OFFER).text == Data.registration_offer_title
